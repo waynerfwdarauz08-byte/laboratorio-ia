@@ -47,6 +47,17 @@ function agregarTarea(texto) {
   guardarTareas();
   render();
 }
+
+
+function alternarPrioridad(id) {
+  tareas = tareas.map((t) =>
+    t.id === id ? { ...t, prioritaria: !t.prioritaria } : t
+  );
+  guardarTareas();
+  render();
+}
+
+
 function alternarCompletada(id) {
     tareas = tareas.map((t) =>
         t.id === id ? { ...t, completada: !t.completada } : t
@@ -99,12 +110,17 @@ function crearElementoTarea(tarea) {
     texto.addEventListener("dblclick", () => activarEdicion(li, tarea, texto))
 
     const borrar = document.createElement("button");
+    const prioridad = document.createElement("button");
+  prioridad.className = "tarea-prioridad" + (tarea.prioritaria ? " activa" : "");
+  prioridad.setAttribute("aria-label", "Marcar como prioritaria");
+  prioridad.textContent = "★";
+  prioridad.addEventListener("click", () => alternarPrioridad(tarea.id));
     borrar.className = "tarea-borrar";
     borrar.setAttribute("aria-label", "Borrar tarea");
     borrar.textContent = "×";
     borrar.addEventListener("click", () => borrarTarea(tarea.id));
 
-    li.append(check, texto, borrar);
+    li.append(prioridad, check, texto, borrar);
     return li;
 }
 
