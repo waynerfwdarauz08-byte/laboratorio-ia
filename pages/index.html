@@ -22,12 +22,11 @@
       />
       <button type="submit">Agregar</button>
     </form>
-
-    <div class="filtros" id="filtros">
-      <button class="filtro activo" data-filtro="todas">Todas</button>
-      <button class="filtro" data-filtro="pendientes">Pendientes</button>
-      <button class="filtro" data-filtro="completadas">Completadas</button>
-    </div>
+<div class="filtros" id="filtros">
+  <button class="filtro activo" data-filtro="todas">Todas <span class="filtro-contador" data-contador="todas">0</span></button>
+  <button class="filtro" data-filtro="pendientes">Pendientes <span class="filtro-contador" data-contador="pendientes">0</span></button>
+  <button class="filtro" data-filtro="completadas">Completadas <span class="filtro-contador" data-contador="completadas">0</span></button>
+</div>
 
     <ul id="lista-tareas" class="lista-tareas"></ul>
 
