@@ -1,0 +1,112 @@
+const form = document.getElementById("form-tarea");
+const input = document.getElementById("input-tarea");
+const lista = document.getElementById("lista-tareas");
+const estadoVacio = document.getElementById("estado-vacio");
+const contadorTexto = document.getElementById("contador-texto");
+const filtros = document.querySelectorAll(".filtro");
+const fechaSpan = document.getElementById("fecha");
+
+let tareas = cargarTareas();
+let filtroActivo = "todas";
+
+fechaSpan.textContent = new Date().toLocaleDateString("es-ES", {
+  day: "numeric",
+  month: "short",
+});
+
+function cargarTareas() {
+  const guardadas = localStorage.getItem("tareas");
+  return guardadas ? JSON.parse(guardadas) : [];
+}
+
+function guardarTareas() {
+  localStorage.setItem("tareas", JSON.stringify(tareas));
+}
+
+function agregarTarea(texto) {
+  tareas.push({
+    id: Date.now(),
+    texto,
+    completada: false,
+  });
+  guardarTareas();
+  render();
+}
+
+function alternarCompletada(id) {
+  tareas = tareas.map((t) =>
+    t.id === id ? { ...t, completada: !t.completada } : t
+  );
+  guardarTareas();
+  render();
+}
+
+function borrarTarea(id) {
+  tareas = tareas.filter((t) => t.id !== id);
+  guardarTareas();
+  render();
+}
+
+function tareasFiltradas() {
+  if (filtroActivo === "pendientes") return tareas.filter((t) => !t.completada);
+  if (filtroActivo === "completadas") return tareas.filter((t) => t.completada);
+  return tareas;
+}
+
+function crearElementoTarea(tarea) {
+  const li = document.createElement("li");
+  li.className = "tarea" + (tarea.completada ? " completada" : "");
+
+  const check = document.createElement("button");
+  check.className = "tarea-check";
+  check.setAttribute("aria-label", "Marcar tarea como completada");
+  check.innerHTML = `<svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4.5L4.2 7.5L11 1" stroke="#1a1608" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  check.addEventListener("click", () => alternarCompletada(tarea.id));
+
+  const texto = document.createElement("span");
+  texto.className = "tarea-texto";
+  texto.textContent = tarea.texto;
+
+  const borrar = document.createElement("button");
+  borrar.className = "tarea-borrar";
+  borrar.setAttribute("aria-label", "Borrar tarea");
+  borrar.textContent = "×";
+  borrar.addEventListener("click", () => borrarTarea(tarea.id));
+
+  li.append(check, texto, borrar);
+  return li;
+}
+
+function render() {
+  lista.innerHTML = "";
+  const visibles = tareasFiltradas();
+
+  visibles.forEach((tarea) => {
+    lista.appendChild(crearElementoTarea(tarea));
+  });
+
+  estadoVacio.classList.toggle("visible", visibles.length === 0);
+
+  const pendientes = tareas.filter((t) => !t.completada).length;
+  contadorTexto.textContent = `${pendientes} pendiente${pendientes === 1 ? "" : "s"} · ${tareas.length} en total`;
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const texto = input.value.trim();
+  if (!texto) return;
+  agregarTarea(texto);
+  input.value = "";
+  input.focus();
+});
+
+filtros.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filtros.forEach((b) => b.classList.remove("activo"));
+    btn.classList.add("activo");
+    filtroActivo = btn.dataset.filtro;
+    render();
+  });
+});
+
+render();
