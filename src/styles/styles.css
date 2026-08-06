@@ -291,3 +291,13 @@ h1 {
   color: #1a1608;
 }
 
+.filtro-peligro {
+  margin-left: auto;
+  color: var(--margin-line);
+  border-color: var(--margin-line);
+}
+
+.filtro-peligro:hover {
+  background: var(--margin-line);
+  color: #1a1608;
+}
