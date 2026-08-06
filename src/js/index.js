@@ -10,103 +10,130 @@ let tareas = cargarTareas();
 let filtroActivo = "todas";
 
 fechaSpan.textContent = new Date().toLocaleDateString("es-ES", {
-  day: "numeric",
-  month: "short",
+    day: "numeric",
+    month: "short",
 });
 
 function cargarTareas() {
-  const guardadas = localStorage.getItem("tareas");
-  return guardadas ? JSON.parse(guardadas) : [];
+    const guardadas = localStorage.getItem("tareas");
+    return guardadas ? JSON.parse(guardadas) : [];
 }
 
 function guardarTareas() {
-  localStorage.setItem("tareas", JSON.stringify(tareas));
+    localStorage.setItem("tareas", JSON.stringify(tareas));
 }
 
 function agregarTarea(texto) {
-  tareas.push({
-    id: Date.now(),
-    texto,
-    completada: false,
-  });
-  guardarTareas();
-  render();
+    tareas.push({
+        id: Date.now(),
+        texto,
+        completada: false,
+    });
+    guardarTareas();
+    render();
 }
 
 function alternarCompletada(id) {
-  tareas = tareas.map((t) =>
-    t.id === id ? { ...t, completada: !t.completada } : t
-  );
-  guardarTareas();
-  render();
+    tareas = tareas.map((t) =>
+        t.id === id ? { ...t, completada: !t.completada } : t
+    );
+    guardarTareas();
+    render();
 }
 
 function borrarTarea(id) {
-  tareas = tareas.filter((t) => t.id !== id);
-  guardarTareas();
-  render();
+    tareas = tareas.filter((t) => t.id !== id);
+    guardarTareas();
+    render();
 }
 
 function tareasFiltradas() {
-  if (filtroActivo === "pendientes") return tareas.filter((t) => !t.completada);
-  if (filtroActivo === "completadas") return tareas.filter((t) => t.completada);
-  return tareas;
+    if (filtroActivo === "pendientes") return tareas.filter((t) => !t.completada);
+    if (filtroActivo === "completadas") return tareas.filter((t) => t.completada);
+    return tareas;
 }
 
 function crearElementoTarea(tarea) {
-  const li = document.createElement("li");
-  li.className = "tarea" + (tarea.completada ? " completada" : "");
+    const li = document.createElement("li");
+    li.className = "tarea" + (tarea.completada ? " completada" : "");
 
-  const check = document.createElement("button");
-  check.className = "tarea-check";
-  check.setAttribute("aria-label", "Marcar tarea como completada");
-  check.innerHTML = `<svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4.5L4.2 7.5L11 1" stroke="#1a1608" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  check.addEventListener("click", () => alternarCompletada(tarea.id));
+    const check = document.createElement("button");
+    check.className = "tarea-check";
+    check.setAttribute("aria-label", "Marcar tarea como completada");
+    check.innerHTML = `<svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4.5L4.2 7.5L11 1" stroke="#1a1608" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    check.addEventListener("click", () => alternarCompletada(tarea.id));
 
-  const texto = document.createElement("span");
-  texto.className = "tarea-texto";
-  texto.textContent = tarea.texto;
+    const texto = document.createElement("span");
+    texto.className = "tarea-texto";
+    texto.textContent = tarea.texto;
+    texto.addEventListener("dblclick", () => activarEdicion(li, tarea, texto))
 
-  const borrar = document.createElement("button");
-  borrar.className = "tarea-borrar";
-  borrar.setAttribute("aria-label", "Borrar tarea");
-  borrar.textContent = "×";
-  borrar.addEventListener("click", () => borrarTarea(tarea.id));
+    const borrar = document.createElement("button");
+    borrar.className = "tarea-borrar";
+    borrar.setAttribute("aria-label", "Borrar tarea");
+    borrar.textContent = "×";
+    borrar.addEventListener("click", () => borrarTarea(tarea.id));
 
-  li.append(check, texto, borrar);
-  return li;
+    li.append(check, texto, borrar);
+    return li;
 }
+function activarEdicion(li, tarea, spanTexto) {
+  const input = document.createElement("input");
+  input.type = "text";
+  input.className = "tarea-editar";
+  input.value = tarea.texto;
 
-function render() {
-  lista.innerHTML = "";
-  const visibles = tareasFiltradas();
+  li.replaceChild(input, spanTexto);
+  input.focus();
+  input.select();
 
-  visibles.forEach((tarea) => {
-    lista.appendChild(crearElementoTarea(tarea));
+  function guardarEdicion() {
+    const nuevoTexto = input.value.trim();
+    if (nuevoTexto) {
+      tareas = tareas.map((t) =>
+        t.id === tarea.id ? { ...t, texto: nuevoTexto } : t
+      );
+      guardarTareas();
+    }
+    render();
+  }
+
+  input.addEventListener("blur", guardarEdicion);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") input.blur();
+    if (e.key === "Escape") render();
   });
+}
+function render() {
+    lista.innerHTML = "";
+    const visibles = tareasFiltradas();
 
-  estadoVacio.classList.toggle("visible", visibles.length === 0);
+    visibles.forEach((tarea) => {
+        lista.appendChild(crearElementoTarea(tarea));
+    });
 
-  const pendientes = tareas.filter((t) => !t.completada).length;
-  contadorTexto.textContent = `${pendientes} pendiente${pendientes === 1 ? "" : "s"} · ${tareas.length} en total`;
+    estadoVacio.classList.toggle("visible", visibles.length === 0);
+
+    const pendientes = tareas.filter((t) => !t.completada).length;
+    contadorTexto.textContent = `${pendientes} pendiente${pendientes === 1 ? "" : "s"} · ${tareas.length} en total`;
 }
 
 form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const texto = input.value.trim();
-  if (!texto) return;
-  agregarTarea(texto);
-  input.value = "";
-  input.focus();
+    e.preventDefault();
+    const texto = input.value.trim();
+    if (!texto) return;
+    agregarTarea(texto);
+    input.value = "";
+    input.focus();
 });
 
 filtros.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    filtros.forEach((b) => b.classList.remove("activo"));
-    btn.classList.add("activo");
-    filtroActivo = btn.dataset.filtro;
-    render();
-  });
+    btn.addEventListener("click", () => {
+        filtros.forEach((b) => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        filtroActivo = btn.dataset.filtro;
+        render();
+    });
 });
 
 render();
