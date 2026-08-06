@@ -163,3 +163,4 @@ filtros.forEach((btn) => {
 });
 
 render();
+actualizarContadores();
