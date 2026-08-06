@@ -7,7 +7,7 @@ const filtros = document.querySelectorAll(".filtro");
 const fechaSpan = document.getElementById("fecha");
 
 let tareas = cargarTareas();
-let filtroActivo = "todas";
+let filtroActivo = localStorage.getItem("filtroActivo") || "todas";
 
 fechaSpan.textContent = new Date().toLocaleDateString("es-ES", {
     day: "numeric",
@@ -168,12 +168,13 @@ input.addEventListener("keydown", (e) => {
 });
 
 filtros.forEach((btn) => {
-    btn.addEventListener("click", () => {
-        filtros.forEach((b) => b.classList.remove("activo"));
-        btn.classList.add("activo");
-        filtroActivo = btn.dataset.filtro;
-        render();
-    });
+  btn.addEventListener("click", () => {
+    filtros.forEach((b) => b.classList.remove("activo"));
+    btn.classList.add("activo");
+    filtroActivo = btn.dataset.filtro;
+    localStorage.setItem("filtroActivo", filtroActivo);
+    render();
+  });
 });
 
 render();
