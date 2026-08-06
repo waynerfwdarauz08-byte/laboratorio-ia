@@ -40,11 +40,13 @@ function alternarCompletada(id) {
     guardarTareas();
     render();
 }
-
 function borrarTarea(id) {
-    tareas = tareas.filter((t) => t.id !== id);
-    guardarTareas();
-    render();
+  const confirmar = confirm("¿Seguro que quieres borrar esta tarea?");
+  if (!confirmar) return;
+
+  tareas = tareas.filter((t) => t.id !== id);
+  guardarTareas();
+  render();
 }
 
 function tareasFiltradas() {
