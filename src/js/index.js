@@ -22,6 +22,15 @@ function cargarTareas() {
 function guardarTareas() {
     localStorage.setItem("tareas", JSON.stringify(tareas));
 }
+
+function actualizarContadores() {
+  document.querySelector('[data-contador="todas"]').textContent = tareas.length;
+  document.querySelector('[data-contador="pendientes"]').textContent =
+    tareas.filter((t) => !t.completada).length;
+  document.querySelector('[data-contador="completadas"]').textContent =
+    tareas.filter((t) => t.completada).length;
+}
+
 function agregarTarea(texto) {
   const yaExiste = tareas.some(
     (t) => t.texto.toLowerCase() === texto.toLowerCase()
