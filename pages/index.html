@@ -6,7 +6,7 @@
   <title>Lista de tareas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/laboratorio-ia/src/styles/styles.css">
+ <link rel="stylesheet" href="/src/styles/styles.css">
 </head>
 <body>
   <main class="page">
@@ -26,6 +26,7 @@
   <button class="filtro activo" data-filtro="todas">Todas <span class="filtro-contador" data-contador="todas">0</span></button>
   <button class="filtro" data-filtro="pendientes">Pendientes <span class="filtro-contador" data-contador="pendientes">0</span></button>
   <button class="filtro" data-filtro="completadas">Completadas <span class="filtro-contador" data-contador="completadas">0</span></button>
+  <button id="borrar-completadas" class="filtro filtro-peligro">Borrar completadas</button>
 </div>
 
     <ul id="lista-tareas" class="lista-tareas"></ul>
@@ -39,6 +40,6 @@
     </footer>
   </main>
 
-  <script src="/laboratorio-ia/src/js/index.js"></script>
+ <script src="/src/js/index.js"></script>
 </body>
 </html>

@@ -63,6 +63,20 @@ function borrarTarea(id) {
   render();
 }
 
+function borrarCompletadas() {
+  const hayCompletadas = tareas.some((t) => t.completada);
+  if (!hayCompletadas) return;
+
+  const confirmar = confirm("¿Borrar todas las tareas completadas?");
+  if (!confirmar) return;
+
+  tareas = tareas.filter((t) => !t.completada);
+  guardarTareas();
+  render();
+}
+
+document.getElementById("borrar-completadas").addEventListener("click", borrarCompletadas);
+
 function tareasFiltradas() {
     if (filtroActivo === "pendientes") return tareas.filter((t) => !t.completada);
     if (filtroActivo === "completadas") return tareas.filter((t) => t.completada);
