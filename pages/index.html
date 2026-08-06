@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de tareas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/laboratorio-ia/src/styles/styles.css">
+</head>
+<body>
+  <main class="page">
+    <span class="eyebrow">HOY · <span id="fecha"></span></span>
+    <h1>Lista de tareas</h1>
+
+    <form id="form-tarea" class="form-tarea">
+      <input
+        type="text"
+        id="input-tarea"
+        placeholder="¿Qué necesitas hacer?"
+        autocomplete="off"
+      />
+      <button type="submit">Agregar</button>
+    </form>
+
+    <div class="filtros" id="filtros">
+      <button class="filtro activo" data-filtro="todas">Todas</button>
+      <button class="filtro" data-filtro="pendientes">Pendientes</button>
+      <button class="filtro" data-filtro="completadas">Completadas</button>
+    </div>
+
+    <ul id="lista-tareas" class="lista-tareas"></ul>
+
+    <p id="estado-vacio" class="estado-vacio">
+      Nada por aquí todavía. Escribe tu primera tarea arriba.
+    </p>
+
+    <footer class="contador">
+      <span id="contador-texto">0 tareas</span>
+    </footer>
+  </main>
+
+  <script src="/laboratorio-ia/src/js/index.js"></script>
+</body>
+</html>
