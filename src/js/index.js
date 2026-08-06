@@ -23,7 +23,7 @@ function guardarTareas() {
     localStorage.setItem("tareas", JSON.stringify(tareas));
 }
 
-function agregarTarea(texto) {
+function agregarTarea(texto){
     tareas.push({
         id: Date.now(),
         texto,
@@ -77,33 +77,7 @@ function crearElementoTarea(tarea) {
     li.append(check, texto, borrar);
     return li;
 }
-function activarEdicion(li, tarea, spanTexto) {
-  const input = document.createElement("input");
-  input.type = "text";
-  input.className = "tarea-editar";
-  input.value = tarea.texto;
 
-  li.replaceChild(input, spanTexto);
-  input.focus();
-  input.select();
-
-  function guardarEdicion() {
-    const nuevoTexto = input.value.trim();
-    if (nuevoTexto) {
-      tareas = tareas.map((t) =>
-        t.id === tarea.id ? { ...t, texto: nuevoTexto } : t
-      );
-      guardarTareas();
-    }
-    render();
-  }
-
-  input.addEventListener("blur", guardarEdicion);
-  input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") input.blur();
-    if (e.key === "Escape") render();
-  });
-}
 function render() {
     lista.innerHTML = "";
     const visibles = [...tareasFiltradas()].sort((a, b) => a.completada - b.completada);
@@ -125,9 +99,6 @@ form.addEventListener("submit", (e) => {
     agregarTarea(texto);
     input.value = "";
     input.focus();
-});
-input.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") input.value = "";
 });
 
 filtros.forEach((btn) => {
