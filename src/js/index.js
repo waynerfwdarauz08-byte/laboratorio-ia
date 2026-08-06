@@ -89,7 +89,11 @@ function render() {
     estadoVacio.classList.toggle("visible", visibles.length === 0);
 
     const pendientes = tareas.filter((t) => !t.completada).length;
+  if (tareas.length > 0 && pendientes === 0) {
+    contadorTexto.textContent = "🎉 ¡Completaste todas tus tareas!";
+  } else {
     contadorTexto.textContent = `${pendientes} pendiente${pendientes === 1 ? "" : "s"} · ${tareas.length} en total`;
+  }
 }
 
 form.addEventListener("submit", (e) => {
