@@ -7,7 +7,7 @@ const filtros = document.querySelectorAll(".filtro");
 const fechaSpan = document.getElementById("fecha");
 
 let tareas = cargarTareas();
-let filtroActivo = "todas";
+let filtroActivo = localStorage.getItem("filtroActivo") || "todas";
 
 fechaSpan.textContent = new Date().toLocaleDateString("es-ES", {
     day: "numeric",
@@ -47,6 +47,17 @@ function agregarTarea(texto) {
   guardarTareas();
   render();
 }
+
+
+function alternarPrioridad(id) {
+  tareas = tareas.map((t) =>
+    t.id === id ? { ...t, prioritaria: !t.prioritaria } : t
+  );
+  guardarTareas();
+  render();
+}
+
+
 function alternarCompletada(id) {
     tareas = tareas.map((t) =>
         t.id === id ? { ...t, completada: !t.completada } : t
@@ -62,6 +73,20 @@ function borrarTarea(id) {
   guardarTareas();
   render();
 }
+
+function borrarCompletadas() {
+  const hayCompletadas = tareas.some((t) => t.completada);
+  if (!hayCompletadas) return;
+
+  const confirmar = confirm("¿Borrar todas las tareas completadas?");
+  if (!confirmar) return;
+
+  tareas = tareas.filter((t) => !t.completada);
+  guardarTareas();
+  render();
+}
+
+document.getElementById("borrar-completadas").addEventListener("click", borrarCompletadas);
 
 function tareasFiltradas() {
     if (filtroActivo === "pendientes") return tareas.filter((t) => !t.completada);
@@ -85,12 +110,17 @@ function crearElementoTarea(tarea) {
     texto.addEventListener("dblclick", () => activarEdicion(li, tarea, texto))
 
     const borrar = document.createElement("button");
+    const prioridad = document.createElement("button");
+  prioridad.className = "tarea-prioridad" + (tarea.prioritaria ? " activa" : "");
+  prioridad.setAttribute("aria-label", "Marcar como prioritaria");
+  prioridad.textContent = "★";
+  prioridad.addEventListener("click", () => alternarPrioridad(tarea.id));
     borrar.className = "tarea-borrar";
     borrar.setAttribute("aria-label", "Borrar tarea");
     borrar.textContent = "×";
     borrar.addEventListener("click", () => borrarTarea(tarea.id));
 
-    li.append(check, texto, borrar);
+    li.append(prioridad, check, texto, borrar);
     return li;
 }
 
@@ -154,12 +184,13 @@ input.addEventListener("keydown", (e) => {
 });
 
 filtros.forEach((btn) => {
-    btn.addEventListener("click", () => {
-        filtros.forEach((b) => b.classList.remove("activo"));
-        btn.classList.add("activo");
-        filtroActivo = btn.dataset.filtro;
-        render();
-    });
+  btn.addEventListener("click", () => {
+    filtros.forEach((b) => b.classList.remove("activo"));
+    btn.classList.add("activo");
+    filtroActivo = btn.dataset.filtro;
+    localStorage.setItem("filtroActivo", filtroActivo);
+    render();
+  });
 });
 
 render();
