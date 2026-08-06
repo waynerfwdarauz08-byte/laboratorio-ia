@@ -272,3 +272,22 @@ h1 {
   font-size: 14.5px;
   outline: none;
 }
+
+
+
+.filtro-contador {
+  display: inline-block;
+  background: rgba(242, 184, 75, 0.18);
+  color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-left: 5px;
+}
+
+.filtro.activo .filtro-contador {
+  background: rgba(26, 22, 8, 0.25);
+  color: #1a1608;
+}
+
