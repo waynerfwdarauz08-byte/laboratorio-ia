@@ -126,6 +126,9 @@ form.addEventListener("submit", (e) => {
     input.value = "";
     input.focus();
 });
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") input.value = "";
+});
 
 filtros.forEach((btn) => {
     btn.addEventListener("click", () => {
