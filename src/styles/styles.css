@@ -260,3 +260,15 @@ h1 {
     left: 16px;
   }
 }
+
+.tarea-editar {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  font-size: 14.5px;
+  outline: none;
+}
