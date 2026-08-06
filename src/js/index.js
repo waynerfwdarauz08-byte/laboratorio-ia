@@ -106,7 +106,7 @@ function activarEdicion(li, tarea, spanTexto) {
 }
 function render() {
     lista.innerHTML = "";
-    const visibles = tareasFiltradas();
+    const visibles = [...tareasFiltradas()].sort((a, b) => a.completada - b.completada);
 
     visibles.forEach((tarea) => {
         lista.appendChild(crearElementoTarea(tarea));
